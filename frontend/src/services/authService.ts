@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { LoginCredentials } from '../types/auth';
+import { LoginCredentials, AuthResponse } from '../types/auth';
 import { hasSessionCookie } from '../utils/cookieParser';
 
 class AuthService {
@@ -7,7 +7,7 @@ class AuthService {
   private readonly API_URL: string;
 
   constructor() {
-    this.API_URL = process.env.REACT_APP_API_URL || 'https://localhost:8081';
+    this.API_URL = process.env.REACT_APP_API_URL || '';
     
     this.apiClient = axios.create({
       baseURL: this.API_URL,
@@ -18,29 +18,29 @@ class AuthService {
     });
   }
 
-  /**
-   * Вход в систему
-   * API не возвращает тело ответа, но устанавливает HTTP-only cookie
-   */
-  async login(credentials: LoginCredentials): Promise<void> {
+  async login(credentials: LoginCredentials): Promise<string> {
     try {
-      await this.apiClient.post('/api/auth/login', credentials);
-      
-      console.log("post success");
+      const response = await this.apiClient.post<AuthResponse>('/api/auth/login', credentials);
+      console.log(response.data.userId);
+      return response.data.userId;
 
-      // После успешного запроса session cookie установлена автоматически
-      //if (!hasSessionCookie()) {
-        //throw new Error('Session cookie не установлена');
-      //}
     } catch (error) {
       throw this.handleError(error);
     }
   }
 
-  /**
-   * Выход из системы
-   * API не возвращает тело ответа, но удаляет HTTP-only cookie
-   */
+  async validateSession(): Promise<string> {
+    try {
+      const response = await this.apiClient.get<AuthResponse>('/api/auth/validate');
+      console.log('validateSession');
+      console.log(response);
+      return response.data.userId;
+      
+    } catch (error) {
+      throw this.handleError(error);
+    }
+  }
+
   async logout(): Promise<void> {
     try {
       await this.apiClient.post('/api/auth/logout');
@@ -51,17 +51,10 @@ class AuthService {
     }
   }
 
-  /**
-   * Проверить наличие активной сессии
-   * Проверяем наличие session cookie
-   */
   isSessionValid(): boolean {
     return hasSessionCookie();
   }
 
-  /**
-   * Обработка ошибок
-   */
   private handleError(error: any): Error {
     if (axios.isAxiosError(error)) {
       if (error.response?.status === 401) {

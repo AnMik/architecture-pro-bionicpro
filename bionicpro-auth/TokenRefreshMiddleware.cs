@@ -35,7 +35,7 @@ public class TokenRefreshMiddleware(RequestDelegate next, ILogger<TokenRefreshMi
 
         var newTokenResponse = await keycloakClient.Refresh(refreshToken);
 
-        var newSessionId = sessionManager.UpdateAccessToken(sessionId, newTokenResponse);
+        var newSessionId = sessionManager.UpdateAccessToken(sessionId, newTokenResponse, session.UserId);
 
         context.Response.Cookies.Append(
             CookieNames.Session,

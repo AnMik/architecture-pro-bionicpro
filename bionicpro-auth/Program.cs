@@ -32,14 +32,14 @@ app.MapPost(
     {
         var tokenResponse = await keycloakClient.Authenticate(request.Username, request.Password, ct);
 
-        var sessionId = sessionManager.CreateSession(tokenResponse);
+        var sessionId = sessionManager.CreateSession(tokenResponse, UserIdMapping.GetId(request.Username));
 
         httpRequest.HttpContext.Response.Cookies.Append(
             CookieNames.Session,
             sessionId,
             new CookieOptions { HttpOnly = true, Secure = true, Expires = DateTimeOffset.UtcNow.AddMinutes(3) });
 
-        return Results.Ok();
+        return Results.Ok(new AuthResponse(UserIdMapping.GetId(request.Username)));
     });
 
 app.MapGet(
@@ -57,7 +57,19 @@ app.MapGet(
             return Results.Unauthorized();
         }
         
-        return Results.Ok();
+        return Results.Ok(new AuthResponse(session.UserId));
     });
 
 app.Run("http://+:8081");
+
+
+
+public static class UserIdMapping
+{
+    public static string GetId(string name) => name switch
+    {
+        "user1" => "1",
+        "user2" => "2",
+        _ => ""
+    };
+}

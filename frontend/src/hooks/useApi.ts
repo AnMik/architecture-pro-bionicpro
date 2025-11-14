@@ -1,9 +1,8 @@
 import { useState, useCallback } from 'react';
 import axios, { AxiosInstance } from 'axios';
 
-// Создаем общий axios инстанс для API запросов
 const apiClient: AxiosInstance = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'https://localhost:8081',
+  baseURL: process.env.REACT_APP_API_URL || '',
   withCredentials: true, // Отправляем cookies
 });
 

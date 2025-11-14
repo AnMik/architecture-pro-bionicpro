@@ -1,53 +1,60 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
-import { useApi } from '../hooks/useApi';
+import reportService from '../services/reportService';
+import { ReportResponse } from '../types/auth';
 import './ReportPage.css';
 
-interface Report {
-  id: string;
-  title: string;
-  description: string;
-}
-
 const ReportPage: React.FC = () => {
-  const { logout } = useAuth();
-  const { data: reports, loading, error, get } = useApi<Report[]>();
+  const { state, login, logout, validateSession } = useAuth();
+  console.debug('ReportPage')
+  console.debug(state)
 
-  // useEffect(() => {
-  //   // Загружаем отчеты при монтировании компонента
-  //   get('/api/reports');
-  // }, [get]);
+  const [reports, setReports] = useState<ReportResponse[]>([]);
 
-  const handleLogout = async () => {
-    await logout();
-    window.location.href = '/login';
-  };
+  useEffect(
+    () => {
+      const getReports = async () => { 
+        const response = await reportService.get(state.userId);
+        setReports(response);
+      };
+      getReports();
+    },
+    []);
+
+  const handleLogout = async () => { await logout(); window.location.href = '/login'; };
 
   return (
     <div className="report-container">
       <header className="report-header">
         <h1>Отчеты</h1>
-        <button onClick={handleLogout} className="logout-button">
-          Выход
-        </button>
+        <div className="user-info">
+          <span>Пользователь: {state.userId}</span>
+          <button onClick={handleLogout} className="logout-button">
+            Выход
+          </button>
+        </div>
       </header>
 
-      {loading && <div className="loading">Загрузка...</div>}
-
-      {error && <div className="error">{error}</div>}
-
-      {reports && reports.length > 0 ? (
-        <div className="reports-grid">
-          {reports.map((report) => (
-            <div key={report.id} className="report-card">
-              <h2>{report.title}</h2>
-              <p>{report.description}</p>
-            </div>
-          ))}
-        </div>
-      ) : (
-        reports && <div className="empty-message">Отчеты не найдены</div>
-      )}
+      {
+        reports && reports.length > 0 ? (
+          <div className="reports-list">
+            {reports.map((report) => (
+              <div key={report.createdAt} className="report-card">
+                <h2>{report.name}</h2>
+                <p>Телефон: {report.phone}</p>
+                <p>E-mail: {report.email}</p>
+                <p>Тип протеза: {report.prosthesisType}</p>
+                <p>Группа мышц: {report.muscleGroup}</p>
+                <p>Частота сигнала: {report.signalFrequency}</p>
+                <p>Длительность сигнала: {report.signalDuration}</p>
+                <p>Амплитуда сигнала: {report.signalAmplitude}</p>
+                <p>Время сигнала: {report.signalTime}</p>
+                <p>Создано: {report.createdAt}</p>
+              </div>
+            ))}
+          </div>
+        ) : (<div>Отчёты не найдены</div>)
+      }
     </div>
   );
 };
