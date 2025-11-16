@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <NoDefaultLaunchSettingsFile>True</NoDefaultLaunchSettingsFile>
+        <RootNamespace>reports_api</RootNamespace>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="ClickHouse.Driver" Version="0.7.20" />
+      <PackageReference Include="Dapper" Version="2.1.66" />
+      <PackageReference Include="itext" Version="9.4.0" />
+      <PackageReference Include="itext.bouncy-castle-adapter" Version="9.4.0" />
+      <PackageReference Include="Minio" Version="7.0.0" />
+    </ItemGroup>
+
+</Project>

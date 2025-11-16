@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "bionicpro-auth", "bionicpro-auth.csproj", "{FC9ED65B-86C2-4CC6-A3F0-C938A848EFFB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FC9ED65B-86C2-4CC6-A3F0-C938A848EFFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC9ED65B-86C2-4CC6-A3F0-C938A848EFFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC9ED65B-86C2-4CC6-A3F0-C938A848EFFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC9ED65B-86C2-4CC6-A3F0-C938A848EFFB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

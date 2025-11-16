@@ -1,2 +1,9 @@
 /postgres-keycloak-data
 2024__yandex-architecture-sso.code-workspace
+
+bin/
+obj/
+.idea/
+__pycache__
+postgres-crm-data
+*.user
