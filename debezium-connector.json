@@ -1,0 +1,51 @@
+{
+  "name": "crm-postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "crm_db",
+    "database.port": 5432,
+    "database.user": "crm_user",
+    "database.password": "crm_password",
+    "database.dbname": "crm_db",
+    "database.server.name": "crm",
+    
+    "plugin.name": "pgoutput",
+    "publication.name": "dbz_publication",
+    "slot.name": "debezium_slot",
+    
+    "table.include.list": "public.customers",
+    
+    "transforms": "route,unwrap",
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "([^.]+)\\.([^.]+)\\.([^.]+)",
+    "transforms.route.replacement": "$3",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    
+    "snapshot.mode": "initial",
+    "snapshot.isolation.mode": "serializable",
+    
+    "schema.include.list": "public",
+    "include.schema.changes": "false",
+    
+    "heartbeat.interval.ms": 15000,
+    "heartbeat.action.query": "INSERT INTO heartbeat (ts) VALUES (now())",
+    
+    "max.batch.size": 2048,
+    "max.queue.size": 8192,
+    "poll.interval.ms": 1000,
+    
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": true,
+    "value.converter.schemas.enable": true,
+    
+    "topic.prefix": "cdc",
+    "topic.creation.default.replication.factor": 1,
+    "topic.creation.default.partitions": 1,
+    
+    "database.history.kafka.bootstrap.servers": "kafka-broker:9092",
+    "database.history.kafka.topic": "dbhistory.crm",
+    "database.history.kafka.recovery.attempts": 15,
+    "database.history.kafka.recovery.poll.interval.ms": 100
+  }
+}

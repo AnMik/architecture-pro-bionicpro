@@ -14,6 +14,12 @@ export interface AuthResponse {
   userId: string;
 }
 
+export interface PdfReportResponse {
+  reportUrl: string;
+  reportName: string;
+  isFromCache: boolean;
+}
+
 export interface ReportResponse {
   userId: string;
   name: string;

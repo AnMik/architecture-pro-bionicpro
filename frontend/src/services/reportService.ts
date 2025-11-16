@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { ReportResponse } from '../types/auth';
+import { ReportResponse, PdfReportResponse } from '../types/auth';
 
 class ReportService {
   private apiClient: AxiosInstance;
@@ -12,6 +12,11 @@ class ReportService {
 
   async get(userId: string): Promise<ReportResponse[]> {
     const response = await this.apiClient.get<ReportResponse[]>(`/api/report/${userId}`);
+    return response.data;
+  }
+
+  async getPdf(userId: string): Promise<PdfReportResponse> {
+    const response = await this.apiClient.get<PdfReportResponse>(`/api/report/${userId}`);
     return response.data;
   }
 }

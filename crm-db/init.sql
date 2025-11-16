@@ -13,3 +13,7 @@ COPY customers(id, name, email, age, gender, country, address, phone)
 FROM '/docker-entrypoint-initdb.d/crm.csv'
 DELIMITER ','
 CSV HEADER;
+
+CREATE PUBLICATION dbz_publication FOR TABLE customers;
+
+SELECT * FROM pg_create_logical_replication_slot('debezium_slot', 'pgoutput');
